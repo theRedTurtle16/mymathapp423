@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수학 탐험 마을</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff7e8;--card:#fff;--ink:#2b2a3a;--sub:#6e6a80;--line:#f1dfbd;--g:#ff8a3d;--gi:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1d1a2b;--card:#2a2640;--ink:#f4f0ff;--sub:#b4aed0;--line:#40395f;--g:#ffa35e;--gi:#2b1600}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1d1a2b;--card:#2a2640;--ink:#f4f0ff;--sub:#b4aed0;--line:#40395f;--g:#ffa35e;--gi:#2b1600}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;font-size:18px;line-height:1.5}
+#app{max-width:600px;margin:0 auto;padding:22px 16px 44px}
+h1{font-size:34px;margin:4px 0 2px;text-align:center}p{margin:0}.sub{color:var(--sub)}
+.hero{text-align:center;font-size:56px;letter-spacing:8px;margin-top:6px}
+.hi{text-align:center;font-size:22px;margin:8px 0 14px}
+.name{display:flex;gap:8px;margin:0 0 14px}
+.name input{flex:1;min-width:0;font:inherit;font-size:19px;text-align:center;border:3px solid var(--line);border-radius:14px;padding:8px;background:var(--card);color:var(--ink)}
+.name button{font:inherit;border:0;border-radius:14px;padding:8px 18px;background:var(--g);color:var(--gi);cursor:pointer}
+a.app{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 16px;margin:12px 0;box-shadow:0 5px 0 var(--line);position:relative}
+a.app:active{transform:translateY(4px);box-shadow:none}
+a.app .em{font-size:42px;line-height:1}a.app b{font-weight:400;font-size:22px;display:block}a.app small{color:var(--sub);font-size:15px;display:block}
+a.app .go{margin-left:auto;background:var(--g);color:var(--gi);border-radius:14px;padding:6px 14px;white-space:nowrap}
+.tag{position:absolute;top:-10px;right:14px;background:#ffd23f;color:#3a2d00;border-radius:12px;padding:0 10px;font-size:14px}
+.how{background:var(--card);border:3px dashed var(--line);border-radius:18px;padding:12px 16px;margin-top:18px;font-size:16px;color:var(--sub)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #5a9bff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+var app=document.getElementById('app');
+var APPS=[
+ {em:'✏️',t:'구구단 정원',s:'2~9단 배우고 퀴즈로 식물 키우기',g:'2학년',u:'https://claude.ai/artifact/YA3AzfhNsZntdqckoK1azc'},
+ {em:'🍎',t:'분수 탐험대',s:'분수의 덧셈과 뺄셈 · 1단원',g:'4학년 2학기',u:'https://claude.ai/artifact/KpwkwTFLSF1z2HFjJTYGEh'},
+ {em:'🔍',t:'사각형 탐정단',s:'사각형 · 2단원',g:'4학년 2학기',u:'https://claude.ai/artifact/X8nU7TeQzyoeazNXKEDZfq'},
+ {em:'🐾',t:'소수 탐험대',s:'소수의 덧셈과 뺄셈 · 3단원',g:'4학년 2학기',u:'https://claude.ai/artifact/EdRoFrXYgz1FAbED1Ebqq9'},
+ {em:'📈',t:'꺾은선그래프 탐험대',s:'꺾은선그래프 · 5단원',g:'4학년 2학기',u:'https://claude.ai/artifact/22Erx56x6benfUP1MoHo52'}];
+var nick='';try{nick=localStorage.getItem('home-nick')||''}catch(e){}
+function jong(n){var c=n.charCodeAt(n.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0?'아':'야'}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){
+ var d=new Date(),pickI=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%APPS.length;
+ var h='<div class="hero" aria-hidden="true">🌱🔢📐</div><h1>수학 탐험 마을</h1><p class="sub" style="text-align:center">오늘도 즐겁게 수학 놀이를 해요!</p>';
+ h+='<p class="hi">'+(nick?esc(nick)+jong(nick)+', 안녕! 👋':'안녕! 이름이 뭐니? 👋')+'</p>';
+ h+='<form class="name" id="nf" onsubmit="return false"><input id="ni" maxlength="8" placeholder="이름을 써 보세요" value="'+esc(nick)+'" aria-label="이름"><button type="button" id="nb">저장</button></form>';
+ APPS.forEach(function(a,i){
+  h+='<a class="app" href="'+a.u+'" target="_blank" rel="noopener">'+(i===pickI?'<span class="tag">오늘의 추천 ⭐</span>':'')+'<span class="em">'+a.em+'</span><span><b>'+a.t+'</b><small>'+a.g+' · '+a.s+'</small></span><span class="go">시작 ▶</span></a>'});
+ h+='<div class="how">💡 소수 탐험대를 뺀 앱에서는 문제를 맞힐 때마다 물방울이 모여 식물이 자라요. 식물은 앱마다 따로 자라요. 틀려도 괜찮아요!</div>';
+ app.innerHTML=h;
+ function save(){var v=document.getElementById('ni').value.trim();nick=v;try{localStorage.setItem('home-nick',v)}catch(e){}render()}
+ document.getElementById('nb').addEventListener('click',save);
+ document.getElementById('ni').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();save()}});
+}
+render();
+})();
+</script>
+</body>
+</html>
